@@ -2,6 +2,27 @@ a few notes
 
 default test mix env is setup to use dynamodb local
 
+get seems to only want the primary key in the map argument
+
+```elixir
+iex(1)> user = %User{email: "bubba@foo.com", name: "Bubba", age: 23, admin: false}
+iex(7)> ExAws.Dynamo.get_item!("Users",user)
+** (Protocol.UndefinedError) protocol Enumerable not implemented for %User{admin: false, age: 23, email: "bubba@foo.com", name: "Bubba"}
+    (elixir) lib/enum.ex:1: Enumerable.impl_for!/1
+    (elixir) lib/enum.ex:112: Enumerable.reduce/3
+    (elixir) lib/enum.ex:1265: Enum.reduce/3
+    (elixir) lib/enum.ex:915: Enum.into/4
+             lib/ex_aws/dynamo/impl.ex:166: ExAws.Dynamo.Impl.get_item/4
+             lib/ex_aws/dynamo/impl.ex:171: ExAws.Dynamo.Impl.get_item!/4
+```
+
+
+```elixir
+iex(13)> ExAws.Dynamo.get_item!("Users",%{email: user.email})|> ExAws.Dynamo.Decoder.decode
+%{"admin" => false, "age" => 23, "email" => "bubba@foo.com", "name" => "Bubba"}
+
+```
+
 stream_* embeds it's items in "Items"
 
 ```elixir

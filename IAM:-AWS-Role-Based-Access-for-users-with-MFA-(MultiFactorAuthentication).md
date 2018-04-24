@@ -1,3 +1,8 @@
+## Requirements (mix.exs):
+- `ex_aws`
+- `ex_aws_sts`
+- `ex_aws_s3`
+
 ### Asking for a user MFA (they should have authy or so):
 ```elixir
 token = String.trim(IO.gets("Please type your MFA (MultiFactorAuthentication): "))
